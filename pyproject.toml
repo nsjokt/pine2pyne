@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pine2pyne"
+version = "0.1.0"
+description = "Converts Pine Script (v4, v5, v6) to Python that runs in PyneCore"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["pynesys-pynecore>=6.18"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pine2pyne = "pine2pyne.__main__:main"
+
+[tool.setuptools]
+packages = ["pine2pyne"]

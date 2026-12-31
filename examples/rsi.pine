@@ -1,0 +1,21 @@
+//@version=6
+strategy("RSI Example", overlay = false, initial_capital = 10000)
+
+// Buys when the RSI comes back above the lower line, sells when it crosses the upper one.
+length = input.int(14, "RSI Length", minval = 2)
+upper  = input.int(70, "Upper")
+lower  = input.int(30, "Lower")
+
+value = ta.rsi(close, length)
+goIn  = ta.crossover(value, lower)
+goOut = ta.crossover(value, upper)
+
+if goIn
+    strategy.entry("Long", strategy.long)
+else if goOut
+    strategy.close("Long")
+
+plot(value, "RSI", color = #7E57C2)
+plot(value[1], "RSI before", color = #FF000080)
+hline(upper)
+hline(lower)

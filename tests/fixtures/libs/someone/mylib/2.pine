@@ -1,0 +1,11 @@
+//@version=5
+library("mylib")
+LEN = 3
+export type Box2
+    float top = na
+export double(float x) => x * 2
+export smooth(float src) => ta.sma(src, LEN)
+export method grow(Box2 b) =>
+    b.top := double(b.top)
+    b
+plot(close)
